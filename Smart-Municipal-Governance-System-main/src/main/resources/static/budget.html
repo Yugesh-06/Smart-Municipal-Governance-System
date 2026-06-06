@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGov Budget Transparency</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> <link rel="stylesheet" href="budget_styles.css"> <script src="https://kit.fontawesome.com/your-font-awesome-kit-id.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="logo">
+            <i class="fas fa-city"></i>
+            <span>SmartGov</span>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a> 
+            
+            <a href="budget.html" class="auth-nav-link active">Budget</a>
+            <a href="projects.html" class="auth-nav-link hidden">Projects</a>
+            <a href="complaints.html" class="auth-nav-link hidden">Complaint/Feedback</a>
+        </nav>
+        <div class="user-controls">
+            <button id="login-btn" class="btn btn-primary">Login / Sign Up</button>
+            <div id="user-profile" style="display: none;">
+                <span id="welcome-msg">Welcome, User!</span>
+                <i class="fas fa-user-circle"></i>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <div class="container">
+            <h1>Budget Transparency Portal</h1>
+            
+            <div id="stateBudgetSection">
+                <h2>🇮🇳 Tamil Nadu State Municipal Budget Overview</h2>
+                <div id="stateBudgetDetails">
+                    <p>Loading latest budget details...</p>
+                </div>
+            </div>
+
+            <div id="localBudgetControls">
+                <h3>View Local Municipality Allocations</h3>
+                <label for="municipalitySelect">Select Municipality:</label>
+                <select id="municipalitySelect">
+                    <option value="1">Ward 1 - Default Municipality</option> 
+                    <option value="2">Ward 2 - Secondary Municipality</option> 
+                </select>
+                
+                <label for="yearSelect" style="margin-left: 20px;">Select Year:</label>
+                <select id="yearSelect">
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                </select>
+                
+                <button onclick="loadLocalBudgetFromUI()" style="margin-left: 10px;">View Budget</button>
+                <p style="margin-top: 10px; font-size: 0.9em; color: #555;">(Data retrieved from specific municipal allocation tables.)</p>
+            </div>
+
+            <div id="localBudgetSection">
+                <h2>Local Departmental Allocations (<span id="localBudgetTitle">Select Above</span>)</h2>
+                <div id="departmentCards">
+                    <p>Please select a Municipality and Year above to view specific allocations.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Smart Municipal Governance. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script> <script>
+        // --- Configuration ---
+        const BUDGET_API_URL = 'http://localhost:8081/smartgov/api/budget';
+
+        // --- 1. Load State Budget (Runs on page load) ---
+        function loadStateBudget() {
+            const detailsContainer = document.getElementById('stateBudgetDetails');
+            
+            fetch(`${BUDGET_API_URL}/state`)
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    return response.json();
+                })
+                .then(data => {
+                    if (data && data.length > 0) {
+                        const budget = data[0];
+                        detailsContainer.innerHTML = `
+                            <h3>Budget Year: ${budget.year}</h3>
+                            <p>Total Allocation: <span style="color: #00796b;">₹ ${budget.allocationCrores.toLocaleString('en-IN')} Crores</span></p>
+                            <p><strong>Highlights:</strong> ${budget.purpose}</p>
+                        `;
+                    } else {
+                        detailsContainer.innerHTML = "<p>No recent Tamil Nadu State Budget data available.</p>";
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching state budget:', error);
+                    detailsContainer.innerHTML = "<p style='color: red;'>Error loading State Budget data. Ensure your Java API is running.</p>";
+                });
+        }
+
+        // --- 2. Load Local Budget (Triggered by user selection) ---
+        function loadLocalBudget(municipalityId, budgetYear) {
+            const cardsContainer = document.getElementById('departmentCards');
+            const titleElement = document.getElementById('localBudgetTitle');
+            cardsContainer.innerHTML = '<p>Loading allocations...</p>';
+            titleElement.textContent = `Municipality ID ${municipalityId} - Year ${budgetYear}`;
+
+            const API_URL = `${BUDGET_API_URL}/local?mId=${municipalityId}&year=${budgetYear}`;
+            
+            fetch(API_URL)
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    return response.json();
+                })
+                .then(allocations => {
+                    cardsContainer.innerHTML = ''; 
+
+                    if (!allocations || allocations.length === 0) {
+                        cardsContainer.innerHTML = `<p>No departmental allocations found for Municipality ${municipalityId} in ${budgetYear}.</p>`;
+                        return;
+                    }
+
+                    allocations.forEach(alloc => {
+                        const imageSrc = alloc.imagePath && alloc.imagePath.trim() !== '' 
+                                         ? alloc.imagePath 
+                                         : 'images/default_municipal_task.jpg'; 
+
+                        const card = document.createElement('div');
+                        card.className = 'budget-card';
+                        card.innerHTML = `
+                            <img src="${imageSrc}" alt="${alloc.departmentName} image">
+                            <div class="card-content">
+                                <h4>${alloc.departmentName}</h4>
+                                <p class="allocation-details">₹ ${alloc.allocationCrores.toLocaleString('en-IN')} Crores</p>
+                                <p>${alloc.purpose}</p>
+                            </div>
+                        `;
+                        cardsContainer.appendChild(card);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching local budget:', error);
+                    cardsContainer.innerHTML = `<p style='color: red;'>Error loading local budget data. Ensure Java API is running and data exists.</p>`;
+                });
+        }
+        
+        // --- Function to trigger load from the dropdown UI ---
+        function loadLocalBudgetFromUI() {
+            const mId = document.getElementById('municipalitySelect').value;
+            const year = document.getElementById('yearSelect').value;
+            loadLocalBudget(mId, year);
+        }
+
+        // --- Initial Load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStateBudget();
+            loadLocalBudgetFromUI(); 
+        });
+    </script>
+</body>
+</html>

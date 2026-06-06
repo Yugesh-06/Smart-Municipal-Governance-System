@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGov | About Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="budget_styles.css"> 
+    <script src="https://kit.fontawesome.com/your-font-awesome-kit-id.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="logo">
+            <i class="fas fa-city"></i>
+            <span>SmartGov</span>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About</a> 
+            
+            <a href="index.html" class="auth-nav-link hidden" data-section="budget">Budget</a>
+            <a href="index.html" class="auth-nav-link hidden" data-section="projects">Projects</a>
+            <a href="index.html" class="auth-nav-link hidden" data-section="complaints">Complaint/Feedback</a>
+        </nav>
+        <div class="user-controls">
+            <button id="login-btn" class="btn btn-primary">Login / Sign Up</button>
+            <div id="user-profile" style="display: none;">
+                <span id="welcome-msg">Welcome, User!</span>
+                <i class="fas fa-user-circle"></i>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </header>
+    
+    <div id="news-ticker-container">
+        <div id="news-ticker">Fetching live municipal news...</div>
+    </div>
+    
+    <main class="container about-page">
+        <section class="content-section">
+            <h1 class="main-title"><i class="fas fa-info-circle"></i> About SmartGov: A Digital Municipality</h1>
+            <p class="lead-text">
+                The SmartGov portal is the official digital gateway to our municipal administration. Our core mission is to promote **transparency, efficiency, and citizen engagement** by providing a unified platform for all public services and information.
+            </p>
+        </section>
+
+        <section class="content-section">
+            <h2>Our Core Values</h2>
+            <div class="value-cards">
+                <div class="card value-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Transparency</h3>
+                    <p>Providing open access to financial records, project statuses, and key policy decisions.</p>
+                </div>
+                <div class="card value-card">
+                    <i class="fas fa-comments"></i>
+                    <h3>Responsiveness</h3>
+                    <p>Ensuring citizen complaints and feedback are acknowledged and acted upon promptly.</p>
+                </div>
+                <div class="card value-card">
+                    <i class="fas fa-hands-helping"></i>
+                    <h3>Empowerment</h3>
+                    <p>Giving citizens the tools and information needed to actively participate in local governance.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section municipality-images">
+            <h2>Our City in Action</h2>
+            <div class="image-gallery">
+    <img src="images/city-center.png" alt="Modern Municipality Office" class="img-responsive">
+    <img src="images/infrastructure.png" alt="Ongoing Infrastructure Work" class="img-responsive">
+    <img src="images/service-desk.png" alt="Citizen Service Desk" class="img-responsive">
+</div>
+        </section>
+
+        <section class="content-section">
+            <h2>What We Offer</h2>
+            <div class="offer-cards">
+                <div class="card offer-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Project Updates</h3>
+                    <p>View real-time progress on public works and development initiatives.</p>
+                </div>
+                <div class="card offer-card">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>Complaints/Feedback</h3>
+                    <p>Submit and track issues directly to the relevant municipal department.</p>
+                </div>
+                <div class="card offer-card">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Financial Transparency</h3>
+                    <p>Access detailed reports on municipal spending and budget allocations (Login Required).</p>
+                </div>
+                <div class="card offer-card">
+                    <i class="fas fa-bullhorn"></i>
+                    <h3>News & Alerts</h3>
+                    <p>Get timely news, announcements, and emergency notifications.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Smart Municipal Governance. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>

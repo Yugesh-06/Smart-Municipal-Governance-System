@@ -1,0 +1,96 @@
+/*
+ * File: budget_styles.css
+ * Description: Styles for the SmartGov Budget Transparency Portal (Used within index.html now)
+ */
+ 
+/* === State Budget Section (Common View) === */
+#stateBudgetSection { 
+    background-color: #e0f2f1; 
+    padding: 25px; 
+    border-radius: 8px; 
+    margin-bottom: 30px; 
+    border-left: 5px solid #00796b; 
+}
+#stateBudgetDetails span {
+    color: #00796b; 
+    font-size: 1.2em;
+}
+
+/* === Local Budget Controls (Dropdown/Filter) === */
+#localBudgetControls {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+#localBudgetControls select, #localBudgetControls button {
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+
+/* === Local Budget Cards Container and Cards === */
+#departmentCards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; 
+    margin-top: 20px;
+}
+
+.budget-card {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: calc(33.333% - 13.333px); /* Three cards per row */
+    min-width: 300px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.budget-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.budget-card img {
+    width: 100%;
+    height: 180px; 
+    object-fit: cover; 
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card-content h4 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: #004d40;
+    font-size: 1.25em;
+    border-bottom: none;
+}
+
+.allocation-details {
+    font-size: 1.1em;
+    color: #d84315;
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .budget-card {
+        width: calc(50% - 10px); 
+    }
+}
+
+@media (max-width: 768px) {
+    .budget-card {
+        width: 100%; 
+        min-width: auto;
+    }
+}

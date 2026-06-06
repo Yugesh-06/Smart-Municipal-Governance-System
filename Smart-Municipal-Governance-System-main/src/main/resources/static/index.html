@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Municipal Governance | Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="budget_styles.css"> 
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="logo">
+            <i class="fas fa-city"></i>
+            <span>SmartGov</span>
+        </div>
+        <nav>
+            <a href="#" data-section="home" class="active">Home</a>
+            <a href="about.html">About</a> 
+            
+            <a href="#" class="auth-nav-link hidden" data-section="budget">Budget</a>
+            <a href="#" class="auth-nav-link hidden" data-section="projects">Projects</a>
+            <a href="#" class="auth-nav-link hidden" data-section="complaints">Complaint/Feedback</a>
+        </nav>
+        <div class="user-controls">
+            <button id="login-btn" class="btn btn-primary">Login / Sign Up</button>
+            <div id="user-profile" style="display: none;">
+                <span id="welcome-msg">Welcome, User!</span>
+                <i class="fas fa-user-circle"></i>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <div id="news-ticker-container">
+        <div id="news-ticker">Fetching live municipal news...</div>
+    </div>
+
+    <main>
+        <section id="public-hero" class="hero-section">
+            <h1>Welcome to Smart Municipal Governance System</h1>
+            <p id="state-incharge">Overall State Incharge: **Fetching Data...**</p>
+            <div class="trending-news-grid">
+                </div>
+        </section>
+
+        <section id="user-dashboard" class="dashboard-section" style="display: none;">
+            
+            <div id="dashboard-home-section" class="dashboard-content-section">
+                <h2 class="section-title"><i class="fas fa-chart-line"></i> Municipal Overview</h2>
+
+                <div class="home-grid">
+                    <div class="officer-card">
+                        <div class="profile-photo">
+                            <img src="images/commisioner.png" alt="Municipal Commissioner">
+                        </div>
+                        <div class="profile-details">
+                            <h3>Shri. Ramesh Kumar (IAS)</h3>
+                            <p class="title">Municipal Commissioner / Executive Officer</p>
+                            <p class="municipality-name">Serving in: <strong id="home-municipality-name">Municipal Ward 42</strong></p>
+                            <p class="contact"><i class="fas fa-envelope"></i> comm.ward42@gov.in</p>
+                        </div>
+                    </div>
+
+                    <div class="info-overview-card">
+                        <h4>Quick Facts for Our City</h4>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <i class="fas fa-users"></i>
+                                <strong>Total Wards:</strong>
+                                <span id="stat-wards">42</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-building"></i>
+                                <strong>Population (Est.):</strong>
+                                <span id="stat-population">1.5 Million</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-hammer"></i>
+                                <strong>Ongoing Projects:</strong>
+                                <span id="stat-projects">3</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-check-circle"></i>
+                                <strong>Complaints Resolved (QTR):</strong>
+                                <span id="stat-resolved">987</span>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="website-details">
+                            <h5>About the Platform</h5>
+                            <p>This Smart Citizen Dashboard is designed for transparency and engagement. You can monitor public finances, track infrastructure projects, and submit complaints directly to the relevant departments.</p>
+                            <a href="about.html" class="btn btn-secondary-small">Learn More About Us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="budget-section" class="dashboard-content-section" style="display: none;">
+                
+                <h2 style="margin-bottom: 20px;"><i class="fas fa-wallet"></i> Budget and Financial Transparency</h2>
+
+                <div id="stateBudgetSection">
+                    <h2>🇮🇳 State Municipal Budget Overview</h2>
+                    <div id="stateBudgetDetails">
+                        <p>Loading latest budget details...</p>
+                    </div>
+                </div>
+
+                <div id="localBudgetControls">
+                    <h3>View Local Municipality Allocations</h3>
+                    <label for="municipalitySelect">Select Municipality:</label>
+                    <select id="municipalitySelect" onchange="loadLocalBudgetFromUI()">
+                        <option value="" disabled selected>Loading Municipalities...</option> 
+                        </select>
+                    
+                    <label for="yearSelect" style="margin-left: 20px;">Select Year:</label>
+                    <select id="yearSelect" onchange="loadLocalBudgetFromUI()">
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                    </select>
+                </div>
+
+                <div id="localBudgetSection">
+                    <h2>Local Departmental Allocations (<span id="localBudgetTitle">Select Above</span>)</h2>
+                    <div id="departmentCards">
+                        <p>Please select a Municipality and Year above to view specific allocations.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="projects-section" class="dashboard-content-section" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-hammer"></i> Projects Dashboard</h2>
+                
+                <h3 id="projects-municipality-header" class="dashboard-sub-header">
+                    Ongoing projects in your Municipality - [Loading...]
+                </h3>
+
+                <div id="projects-container" class="projects-grid">
+                    <p style="text-align: center; color: #6c757d; padding: 40px;">Loading current projects...</p>
+                </div>
+            </div>
+            
+            <div id="complaints-section" class="dashboard-content-section" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-headset"></i> Citizen Support & Feedback</h2>
+
+                <div id="feedback-banner">
+                    <h3>Your Voice Matters!</h3>
+                    <p><strong>Your Suggestions Are Important For Our Improvement.</strong> Help us build a better municipality by reporting issues or sharing your constructive ideas. Every submission is reviewed.</p>
+                </div>
+
+                <div class="tabs complaint-tabs">
+                    <button id="tab-complaint" class="active">Submit a Complaint <i class="fas fa-exclamation-triangle"></i></button>
+                    <button id="tab-feedback">Give General Feedback <i class="fas fa-lightbulb"></i></button>
+                </div>
+
+                <div id="complaint-form-container" class="form-card complaint-card">
+                    <form id="complaint-form">
+                        <h4>Register a New Complaint</h4>
+                        <div class="form-group">
+                            <label for="complaint-type">Complaint Category</label>
+                            <select id="complaint-type" name="type" required>
+                                <option value="" disabled selected>Select Category</option>
+                                <option value="Roads">Roads & Infrastructure</option>
+                                <option value="Sanitation">Sanitation & Waste</option>
+                                <option value="Water">Water Supply</option>
+                                <option value="Power">Power/Street Lights</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="complaint-location">Specific Location (Address/Landmark)</label>
+                            <input type="text" id="complaint-location" name="location" placeholder="e.g., Near Apollo Hospital, Sector 5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="complaint-description">Details of the Issue</label>
+                            <textarea id="complaint-description" name="description" rows="5" placeholder="Describe the issue clearly (e.g., Pothole on main road, garbage uncollected for 3 days)." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="complaint-upload">Upload Photo (Optional)</label>
+                            <input type="file" id="complaint-upload" name="photo" accept="image/*">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Complaint</button>
+                        <p id="complaint-message" class="submission-message hidden"></p>
+                    </form>
+                </div>
+
+                <div id="feedback-form-container" class="form-card feedback-card hidden">
+                    <form id="feedback-form">
+                        <h4>Share Your General Feedback</h4>
+                        <div class="form-group">
+                            <label for="feedback-topic">Topic</label>
+                            <input type="text" id="feedback-topic" name="topic" placeholder="e.g., Suggestion for better park maintenance" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="feedback-details">Your Ideas/Feedback</label>
+                            <textarea id="feedback-details" name="details" rows="5" placeholder="Share your constructive suggestions for municipal services or policy." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-secondary">Submit Feedback</button>
+                        <p id="feedback-message" class="submission-message hidden"></p>
+                    </form>
+                </div>
+            </div>
+            
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Smart Municipal Governance. All Rights Reserved.</p>
+    </footer>
+
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="tabs">
+                <button id="tab-login" class="active">Login</button>
+                <button id="tab-signup">Sign Up</button>
+            </div>
+
+            <form id="login-form" class="active-form">
+                <h2>Login</h2>
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary">Log In</button>
+            </form>
+
+            <form id="signup-form" style="display: none;">
+                <h2>Sign Up</h2>
+                <input type="text" id="signup-name" name="name" placeholder="Full Name" required>
+                <input type="email" id="signup-email" name="email" placeholder="Email" required>
+                <input type="password" id="signup-password" name="password" placeholder="Create Password" required>
+                <select id="signup-municipality" name="municipalityId" required>
+                    <option value="" disabled selected>Select Municipality</option>
+                </select>
+                <button type="submit" class="btn btn-primary">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
